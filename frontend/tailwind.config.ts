@@ -6,6 +6,7 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx}",
     "./styles/**/*.css",
   ],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {

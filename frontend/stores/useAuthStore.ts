@@ -58,6 +58,11 @@ export const useAuthStore = create<AuthState>()(
       name: 'auth-storage',
       // Only persist the token, user will be derived from token on hydration
       partialize: (state) => ({ token: state.token }),
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          state.hydrate();
+        }
+      },
     }
   )
 );

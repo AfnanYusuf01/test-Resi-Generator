@@ -135,6 +135,7 @@ Aplikasi akan berjalan di:
 ```bash
 cd backend
 cp .env.example .env
+# Edit .env: set DB_HOST=localhost for local development
 go mod tidy
 go run main.go
 ```
@@ -183,7 +184,8 @@ npm run dev
     │   └── WizardLayout.tsx
     ├── stores/
     │   ├── useAuthStore.ts
-    │   └── useInvoiceStore.ts
+    │   ├── useInvoiceStore.ts
+    │   └── useThemeStore.ts
     ├── lib/
     │   ├── axios.ts
     │   ├── auth.ts

@@ -140,76 +140,33 @@ export default function Step3Page() {
                 </svg>
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white">Invoice Berhasil Dibuat!</h2>
-                <p className="text-dark-200">Nomor Invoice: <span className="text-primary-400 font-mono">{inv.invoice_number}</span></p>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Invoice Berhasil Dibuat!</h2>
+                <p className="text-slate-600 dark:text-dark-200">Nomor Invoice: <span className="text-primary-600 dark:text-primary-400 font-mono font-bold">{inv.invoice_number}</span></p>
               </div>
             </div>
           </div>
 
           {/* Print Layout - visible during print */}
+          {/* Print Layout - visible during print */}
           <div ref={printRef}>
-            {/* Print-only Letterhead */}
-            <div className="print-only mb-8">
-              <div style={{ borderBottom: '3px solid #4263eb', paddingBottom: '16px', marginBottom: '24px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div>
-                    <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#1a1b1e', marginBottom: '4px' }}>
-                      PT. FLEET LOGISTICS INDONESIA
-                    </h1>
-                    <p style={{ fontSize: '12px', color: '#5c5f66' }}>
-                      Jl. Sudirman No. 123, Jakarta Selatan 12190
-                    </p>
-                    <p style={{ fontSize: '12px', color: '#5c5f66' }}>
-                      Telp: (021) 555-0123 | Email: info@fleetlogistics.co.id
-                    </p>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <h2 style={{ fontSize: '24px', fontWeight: 'bold', color: '#4263eb' }}>INVOICE</h2>
-                    <p style={{ fontSize: '14px', color: '#1a1b1e', fontFamily: 'monospace' }}>
-                      {inv.invoice_number}
-                    </p>
-                    <p style={{ fontSize: '12px', color: '#5c5f66' }}>
-                      {formatDate(inv.created_at)}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px' }}>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontSize: '11px', color: '#5c5f66', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px' }}>
-                    Pengirim
-                  </p>
-                  <p style={{ fontSize: '14px', fontWeight: '600', color: '#1a1b1e' }}>{inv.sender_name}</p>
-                  <p style={{ fontSize: '12px', color: '#5c5f66' }}>{inv.sender_address}</p>
-                </div>
-                <div style={{ flex: 1, textAlign: 'right' }}>
-                  <p style={{ fontSize: '11px', color: '#5c5f66', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '4px' }}>
-                    Penerima
-                  </p>
-                  <p style={{ fontSize: '14px', fontWeight: '600', color: '#1a1b1e' }}>{inv.receiver_name}</p>
-                </div>
-              </div>
-            </div>
-
             {/* Invoice Details Card (screen view) */}
             <div className="glass-card overflow-hidden no-print">
-              <div className="p-6 border-b border-dark-400/30">
-                <h3 className="text-lg font-semibold text-white">Detail Invoice</h3>
+              <div className="p-6 border-b border-slate-200 dark:border-dark-400/30">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Detail Invoice</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
                   <div>
-                    <p className="text-xs text-dark-300 uppercase tracking-wider">Pengirim</p>
-                    <p className="text-white font-medium">{inv.sender_name}</p>
-                    <p className="text-dark-200 text-sm">{inv.sender_address}</p>
+                    <p className="text-xs text-slate-500 dark:text-dark-300 uppercase tracking-wider font-bold">Pengirim</p>
+                    <p className="text-slate-900 dark:text-white font-semibold">{inv.sender_name}</p>
+                    <p className="text-slate-600 dark:text-dark-200 text-sm">{inv.sender_address}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-dark-300 uppercase tracking-wider">Penerima</p>
-                    <p className="text-white font-medium">{inv.receiver_name}</p>
+                    <p className="text-xs text-slate-500 dark:text-dark-300 uppercase tracking-wider font-bold">Penerima</p>
+                    <p className="text-slate-900 dark:text-white font-semibold">{inv.receiver_name}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-dark-300 uppercase tracking-wider">Tanggal</p>
-                    <p className="text-white font-medium">{formatDate(inv.created_at)}</p>
-                    <p className="text-xs text-dark-300">Dibuat oleh: {inv.created_by}</p>
+                    <p className="text-xs text-slate-500 dark:text-dark-300 uppercase tracking-wider font-bold">Tanggal</p>
+                    <p className="text-slate-900 dark:text-white font-semibold">{formatDate(inv.created_at)}</p>
+                    <p className="text-xs text-slate-500 dark:text-dark-300">Dibuat oleh: {inv.created_by}</p>
                   </div>
                 </div>
               </div>
@@ -217,97 +174,146 @@ export default function Step3Page() {
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="bg-dark-700/50">
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase">No</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase">Kode</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase">Nama Barang</th>
-                      <th className="px-6 py-3 text-right text-xs font-semibold text-dark-200 uppercase">Harga</th>
-                      <th className="px-6 py-3 text-center text-xs font-semibold text-dark-200 uppercase">Qty</th>
-                      <th className="px-6 py-3 text-right text-xs font-semibold text-dark-200 uppercase">Subtotal</th>
+                    <tr className="bg-slate-50 dark:bg-dark-700/50">
+                      <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">No</th>
+                      <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Kode</th>
+                      <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Nama Barang</th>
+                      {!isKerani && (
+                        <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Harga</th>
+                      )}
+                      <th className="px-6 py-3 text-center text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Qty</th>
+                      {!isKerani && (
+                        <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Subtotal</th>
+                      )}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-dark-400/20">
                     {inv.details.map((detail, idx) => (
-                      <tr key={detail.id} className="hover:bg-dark-700/30">
-                        <td className="px-6 py-3 text-sm text-dark-200">{idx + 1}</td>
-                        <td className="px-6 py-3 text-primary-400 font-mono text-sm">{detail.item.code}</td>
-                        <td className="px-6 py-3 text-sm text-white">{detail.item.name}</td>
-                        <td className="px-6 py-3 text-sm text-right text-dark-100">{formatCurrency(detail.price)}</td>
-                        <td className="px-6 py-3 text-sm text-center text-white">{detail.quantity}</td>
-                        <td className="px-6 py-3 text-sm text-right font-medium text-accent-teal">{formatCurrency(detail.subtotal)}</td>
+                      <tr key={detail.id} className="hover:bg-slate-50/50 dark:hover:bg-dark-700/30 transition-colors">
+                        <td className="px-6 py-3 text-sm text-slate-600 dark:text-dark-200">{idx + 1}</td>
+                        <td className="px-6 py-3 text-primary-600 dark:text-primary-400 font-mono text-sm font-semibold">{detail.item.code}</td>
+                        <td className="px-6 py-3 text-sm text-slate-900 dark:text-white font-medium">{detail.item.name}</td>
+                        {!isKerani && (
+                          <td className="px-6 py-3 text-sm text-right text-slate-700 dark:text-dark-100">{formatCurrency(detail.price)}</td>
+                        )}
+                        <td className="px-6 py-3 text-sm text-center text-slate-900 dark:text-white font-semibold">{detail.quantity}</td>
+                        {!isKerani && (
+                          <td className="px-6 py-3 text-sm text-right font-bold text-emerald-600 dark:text-accent-teal">{formatCurrency(detail.subtotal)}</td>
+                        )}
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot>
-                    <tr className="bg-dark-700/30 border-t-2 border-primary-500/30">
-                      <td colSpan={5} className="px-6 py-4 text-right text-sm font-semibold text-white uppercase">
-                        Grand Total
-                      </td>
-                      <td className="px-6 py-4 text-right text-lg font-bold text-accent-teal">
-                        {formatCurrency(inv.grand_total)}
-                      </td>
-                    </tr>
-                  </tfoot>
+                  {!isKerani && (
+                    <tfoot>
+                      <tr className="bg-slate-50 dark:bg-dark-700/30 border-t-2 border-primary-500/30">
+                        <td colSpan={5} className="px-6 py-4 text-right text-sm font-bold text-slate-900 dark:text-white uppercase">
+                          Grand Total
+                        </td>
+                        <td className="px-6 py-4 text-right text-lg font-black text-emerald-600 dark:text-accent-teal">
+                          {formatCurrency(inv.grand_total)}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  )}
                 </table>
               </div>
             </div>
 
-            {/* Print-only Table */}
-            <div className="print-only">
-              <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '24px' }}>
-                <thead>
-                  <tr style={{ backgroundColor: '#f1f3f5' }}>
-                    <th style={{ padding: '10px', textAlign: 'left', fontSize: '12px', borderBottom: '2px solid #dee2e6' }}>No</th>
-                    <th style={{ padding: '10px', textAlign: 'left', fontSize: '12px', borderBottom: '2px solid #dee2e6' }}>Kode</th>
-                    <th style={{ padding: '10px', textAlign: 'left', fontSize: '12px', borderBottom: '2px solid #dee2e6' }}>Nama Barang</th>
-                    <th style={{ padding: '10px', textAlign: 'right', fontSize: '12px', borderBottom: '2px solid #dee2e6' }}>Harga</th>
-                    <th style={{ padding: '10px', textAlign: 'center', fontSize: '12px', borderBottom: '2px solid #dee2e6' }}>Qty</th>
-                    <th style={{ padding: '10px', textAlign: 'right', fontSize: '12px', borderBottom: '2px solid #dee2e6' }}>Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {inv.details.map((detail, idx) => (
-                    <tr key={detail.id} style={{ borderBottom: '1px solid #e9ecef' }}>
-                      <td style={{ padding: '8px 10px', fontSize: '12px' }}>{idx + 1}</td>
-                      <td style={{ padding: '8px 10px', fontSize: '12px', fontFamily: 'monospace' }}>{detail.item.code}</td>
-                      <td style={{ padding: '8px 10px', fontSize: '12px' }}>{detail.item.name}</td>
-                      <td style={{ padding: '8px 10px', fontSize: '12px', textAlign: 'right' }}>{formatCurrency(detail.price)}</td>
-                      <td style={{ padding: '8px 10px', fontSize: '12px', textAlign: 'center' }}>{detail.quantity}</td>
-                      <td style={{ padding: '8px 10px', fontSize: '12px', textAlign: 'right', fontWeight: '600' }}>{formatCurrency(detail.subtotal)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <td colSpan={5} style={{ padding: '12px 10px', textAlign: 'right', fontSize: '14px', fontWeight: 'bold', borderTop: '2px solid #1a1b1e' }}>
-                      Grand Total
-                    </td>
-                    <td style={{ padding: '12px 10px', textAlign: 'right', fontSize: '16px', fontWeight: 'bold', borderTop: '2px solid #1a1b1e', color: '#4263eb' }}>
-                      {formatCurrency(inv.grand_total)}
-                    </td>
-                  </tr>
-                </tfoot>
-              </table>
-
-              {/* Print-only Footer */}
-              <div style={{ marginTop: '48px', display: 'flex', justifyContent: 'space-between' }}>
-                <div style={{ textAlign: 'center' }}>
-                  <p style={{ fontSize: '12px', color: '#5c5f66', marginBottom: '60px' }}>Pengirim,</p>
-                  <div style={{ borderTop: '1px solid #1a1b1e', paddingTop: '4px', width: '200px' }}>
-                    <p style={{ fontSize: '12px', fontWeight: '600' }}>{inv.sender_name}</p>
-                  </div>
+            {/* Final A4 Formal Print Section */}
+            <div className="print-only p-10 bg-white text-black min-h-screen font-serif">
+              <div className="flex justify-between items-start border-b-4 border-slate-900 pb-6 mb-8">
+                <div>
+                  <h1 className="text-3xl font-black tracking-tighter text-slate-900">PT. FLEET LOGISTICS INDONESIA</h1>
+                  <p className="text-sm mt-1">International Shipping &amp; Cargo Services</p>
+                  <p className="text-xs text-slate-600 mt-2">Jl. Sudirman No. 123, Jakarta Selatan 12190</p>
+                  <p className="text-xs text-slate-600">Telp: (021) 555-0123 | Email: support@fleetify.id</p>
                 </div>
-                <div style={{ textAlign: 'center' }}>
-                  <p style={{ fontSize: '12px', color: '#5c5f66', marginBottom: '60px' }}>Penerima,</p>
-                  <div style={{ borderTop: '1px solid #1a1b1e', paddingTop: '4px', width: '200px' }}>
-                    <p style={{ fontSize: '12px', fontWeight: '600' }}>{inv.receiver_name}</p>
+                <div className="text-right">
+                  <h2 className="text-4xl font-black text-slate-900 leading-none">INVOICE</h2>
+                  <div className="mt-4 space-y-1">
+                    <p className="text-sm font-bold">No: <span className="font-mono">{inv.invoice_number}</span></p>
+                    <p className="text-xs bg-slate-100 p-1 inline-block border border-slate-300">Tanggal: {formatDate(inv.created_at)}</p>
                   </div>
                 </div>
               </div>
 
-              <div style={{ marginTop: '32px', textAlign: 'center', fontSize: '10px', color: '#adb5bd' }}>
-                <p>Dokumen ini dicetak secara otomatis oleh sistem Invoice Generator - Fleet & Logistics</p>
-                <p>Tanggal cetak: {new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+              <div className="grid grid-cols-2 gap-10 mb-10">
+                <div className="p-4 border border-slate-200 rounded-lg">
+                  <p className="text-[10px] uppercase font-black text-slate-500 mb-2 border-b border-slate-100 pb-1">PENGIRIM (FROM)</p>
+                  <p className="text-sm font-bold uppercase">{inv.sender_name}</p>
+                  <p className="text-xs text-slate-700 mt-1 leading-relaxed">{inv.sender_address}</p>
+                </div>
+                <div className="p-4 border border-slate-200 rounded-lg">
+                  <p className="text-[10px] uppercase font-black text-slate-500 mb-2 border-b border-slate-100 pb-1">PENERIMA (TO)</p>
+                  <p className="text-sm font-bold uppercase">{inv.receiver_name}</p>
+                </div>
+              </div>
+
+              <div className="mb-10">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="bg-slate-900 text-white">
+                      <th className="border border-slate-900 px-3 py-2 text-left text-[10px] font-bold uppercase w-10">No</th>
+                      <th className="border border-slate-900 px-3 py-2 text-left text-[10px] font-bold uppercase">Kode</th>
+                      <th className="border border-slate-900 px-3 py-2 text-left text-[10px] font-bold uppercase">Deskripsi Barang</th>
+                      <th className="border border-slate-900 px-3 py-2 text-center text-[10px] font-bold uppercase w-16">Qty</th>
+                      <th className="border border-slate-900 px-3 py-2 text-right text-[10px] font-bold uppercase">Harga Satuan</th>
+                      <th className="border border-slate-900 px-3 py-2 text-right text-[10px] font-bold uppercase">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {inv.details.map((detail, idx) => (
+                      <tr key={idx} className="border-b border-slate-200">
+                        <td className="border border-slate-300 px-3 py-2 text-xs text-center">{idx + 1}</td>
+                        <td className="border border-slate-300 px-3 py-2 text-xs font-mono">{detail.item.code}</td>
+                        <td className="border border-slate-300 px-3 py-2 text-xs font-bold">{detail.item.name}</td>
+                        <td className="border border-slate-300 px-3 py-2 text-xs text-center">{detail.quantity}</td>
+                        <td className="border border-slate-300 px-3 py-2 text-xs text-right">{formatCurrency(detail.price)}</td>
+                        <td className="border border-slate-300 px-3 py-2 text-xs text-right font-bold">{formatCurrency(detail.subtotal)}</td>
+                      </tr>
+                    ))}
+                    {[...Array(Math.max(0, 5 - inv.details.length))].map((_, i) => (
+                      <tr key={`empty-${i}`} className="border-b border-slate-100">
+                        <td className="border border-slate-200 px-3 py-2">&nbsp;</td>
+                        <td className="border border-slate-200 px-3 py-2">&nbsp;</td>
+                        <td className="border border-slate-200 px-3 py-2">&nbsp;</td>
+                        <td className="border border-slate-200 px-3 py-2">&nbsp;</td>
+                        <td className="border border-slate-200 px-3 py-2">&nbsp;</td>
+                        <td className="border border-slate-200 px-3 py-2">&nbsp;</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className="bg-slate-100 border-t-2 border-slate-900">
+                      <td colSpan={5} className="border border-slate-300 px-3 py-3 text-right text-sm font-black uppercase">Grand Total</td>
+                      <td className="border border-slate-300 px-3 py-3 text-right text-sm font-black">{formatCurrency(inv.grand_total)}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <div className="grid grid-cols-2 gap-10">
+                <div className="text-[9px] text-slate-500 italic space-y-1">
+                  <p>* Dokumen ini sah dan diproses secara otomatis oleh sistem.</p>
+                  <p>* Harap simpan invoice ini sebagai bukti pengiriman yang valid.</p>
+                  <p>* Kerusakan barang akibat kelalaian pengemasan bukan tanggung jawab kami.</p>
+                </div>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div className="flex flex-col items-center">
+                    <p className="text-[10px] font-bold mb-10">DITERIMA OLEH,</p>
+                    <div className="w-full border-b border-black"></div>
+                    <p className="text-[10px] mt-1 font-bold lowercase italic">{inv.receiver_name}</p>
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <p className="text-[10px] font-bold mb-10">PETUGAS LOGISTIK,</p>
+                    <div className="w-full border-b border-black"></div>
+                    <p className="text-[10px] mt-1 font-bold italic uppercase">{inv.created_by}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="fixed bottom-10 left-10 right-10 text-center border-t border-slate-100 pt-2">
+                <p className="text-[8px] text-slate-400">Printed via Fleetify Invoice Generator - {new Date().toLocaleString()}</p>
               </div>
             </div>
           </div>
@@ -340,17 +346,17 @@ export default function Step3Page() {
       </Head>
 
       <WizardLayout currentStep={3}>
-        <div className="glass-card p-6 mb-6 animate-slide-up">
+        <div className="glass-card p-6 mb-6 animate-slide-up shadow-sm">
           <div className="mb-6">
-            <h2 className="text-2xl font-bold text-white mb-2">Review & Submit</h2>
-            <p className="text-dark-200">Periksa kembali data sebelum mengirim invoice</p>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Review & Submit</h2>
+            <p className="text-slate-600 dark:text-dark-200 font-medium">Periksa kembali data sebelum mengirim invoice</p>
             {isKerani && (
-              <div className="mt-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
-                <p className="text-amber-300 text-sm flex items-center gap-2">
+              <div className="mt-3 p-3 rounded-xl bg-orange-50 dark:bg-amber-500/10 border border-orange-200 dark:border-amber-500/30">
+                <p className="text-orange-700 dark:text-amber-300 text-sm flex items-center gap-2 font-medium">
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  Anda login sebagai Kerani. Data harga dan total tidak akan dikirim ke server.
+                  Mode Kerani Aktif: Data harga tidak akan dikirim ke server.
                 </p>
               </div>
             )}
@@ -358,24 +364,24 @@ export default function Step3Page() {
 
           {/* Client Data Summary */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-            <div className="p-4 rounded-xl bg-dark-800/50 border border-dark-400/20">
-              <div className="flex items-center gap-2 text-primary-400 mb-3">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-800/50 border border-slate-200 dark:border-dark-400/20">
+              <div className="flex items-center gap-2 text-primary-600 dark:text-primary-400 mb-3">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
-                <p className="text-xs font-semibold uppercase tracking-wider">Pengirim</p>
+                <p className="text-xs font-bold uppercase tracking-wider">Pengirim</p>
               </div>
-              <p className="text-white font-medium">{clientData.sender_name}</p>
-              <p className="text-dark-200 text-sm mt-1">{clientData.sender_address}</p>
+              <p className="text-slate-900 dark:text-white font-bold">{clientData.sender_name}</p>
+              <p className="text-slate-600 dark:text-dark-200 text-sm mt-1">{clientData.sender_address}</p>
             </div>
-            <div className="p-4 rounded-xl bg-dark-800/50 border border-dark-400/20">
-              <div className="flex items-center gap-2 text-accent-teal mb-3">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-dark-800/50 border border-slate-200 dark:border-dark-400/20">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-accent-teal mb-3">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <p className="text-xs font-semibold uppercase tracking-wider">Penerima</p>
+                <p className="text-xs font-bold uppercase tracking-wider">Penerima</p>
               </div>
-              <p className="text-white font-medium">{clientData.receiver_name}</p>
+              <p className="text-slate-900 dark:text-white font-bold">{clientData.receiver_name}</p>
             </div>
           </div>
 
@@ -383,42 +389,42 @@ export default function Step3Page() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="bg-dark-700/50 rounded-t-xl">
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase">No</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase">Kode</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase">Nama Barang</th>
+                <tr className="bg-slate-50 dark:bg-dark-700/50 rounded-t-xl">
+                  <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">No</th>
+                  <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Kode</th>
+                  <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Nama Barang</th>
                   {!isKerani && (
-                    <th className="px-6 py-3 text-right text-xs font-semibold text-dark-200 uppercase">Harga</th>
+                    <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Harga</th>
                   )}
-                  <th className="px-6 py-3 text-center text-xs font-semibold text-dark-200 uppercase">Qty</th>
+                  <th className="px-6 py-3 text-center text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Qty</th>
                   {!isKerani && (
-                    <th className="px-6 py-3 text-right text-xs font-semibold text-dark-200 uppercase">Subtotal</th>
+                    <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 dark:text-dark-200 uppercase">Subtotal</th>
                   )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-dark-400/20">
                 {items.map((item, idx) => (
-                  <tr key={`${item.item_id}-${idx}`} className="hover:bg-dark-700/30">
-                    <td className="px-6 py-3 text-sm text-dark-200">{idx + 1}</td>
-                    <td className="px-6 py-3 text-primary-400 font-mono text-sm">{item.code}</td>
-                    <td className="px-6 py-3 text-sm text-white">{item.name}</td>
+                  <tr key={`${item.item_id}-${idx}`} className="hover:bg-slate-50 dark:hover:bg-dark-700/30 transition-colors">
+                    <td className="px-6 py-3 text-sm text-slate-600 dark:text-dark-200">{idx + 1}</td>
+                    <td className="px-6 py-3 text-primary-600 dark:text-primary-400 font-mono text-sm font-bold">{item.code}</td>
+                    <td className="px-6 py-3 text-sm text-slate-900 dark:text-white font-bold">{item.name}</td>
                     {!isKerani && (
-                      <td className="px-6 py-3 text-sm text-right text-dark-100">{formatCurrency(item.price)}</td>
+                      <td className="px-6 py-3 text-sm text-right text-slate-700 dark:text-dark-100">{formatCurrency(item.price)}</td>
                     )}
-                    <td className="px-6 py-3 text-sm text-center text-white">{item.quantity}</td>
+                    <td className="px-6 py-3 text-sm text-center text-slate-900 dark:text-white font-bold">{item.quantity}</td>
                     {!isKerani && (
-                      <td className="px-6 py-3 text-sm text-right font-medium text-accent-teal">{formatCurrency(item.subtotal)}</td>
+                      <td className="px-6 py-3 text-sm text-right font-black text-emerald-600 dark:text-accent-teal">{formatCurrency(item.subtotal)}</td>
                     )}
                   </tr>
                 ))}
               </tbody>
               {!isKerani && (
                 <tfoot>
-                  <tr className="bg-dark-700/30 border-t-2 border-primary-500/30">
-                    <td colSpan={5} className="px-6 py-4 text-right text-sm font-semibold text-white uppercase">
+                  <tr className="bg-slate-50 dark:bg-dark-700/30 border-t-2 border-primary-500/30">
+                    <td colSpan={5} className="px-6 py-4 text-right text-sm font-bold text-slate-900 dark:text-white uppercase">
                       Grand Total
                     </td>
-                    <td className="px-6 py-4 text-right text-lg font-bold text-accent-teal">
+                    <td className="px-6 py-4 text-right text-lg font-black text-emerald-600 dark:text-accent-teal">
                       {formatCurrency(grandTotal)}
                     </td>
                   </tr>

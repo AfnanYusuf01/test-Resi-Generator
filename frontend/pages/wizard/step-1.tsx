@@ -56,10 +56,10 @@ export default function Step1Page() {
     return (
       <WizardLayout currentStep={1}>
         <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-dark-600 rounded w-1/3"></div>
-          <div className="h-12 bg-dark-700 rounded"></div>
-          <div className="h-12 bg-dark-700 rounded"></div>
-          <div className="h-12 bg-dark-700 rounded"></div>
+          <div className="h-8 bg-slate-200 dark:bg-dark-600 rounded w-1/3"></div>
+          <div className="h-12 bg-slate-100 dark:bg-dark-700 rounded"></div>
+          <div className="h-12 bg-slate-100 dark:bg-dark-700 rounded"></div>
+          <div className="h-12 bg-slate-100 dark:bg-dark-700 rounded"></div>
         </div>
       </WizardLayout>
     );
@@ -72,10 +72,10 @@ export default function Step1Page() {
       </Head>
 
       <WizardLayout currentStep={1}>
-        <div className="glass-card p-8 animate-slide-up">
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-white mb-2">Data Klien</h2>
-            <p className="text-dark-200">Masukkan informasi pengirim dan penerima barang</p>
+        <div className="glass-card p-5 animate-slide-up shadow-sm">
+          <div className="mb-4">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Data Klien</h2>
+            <p className="text-slate-600 dark:text-dark-200 font-medium">Masukkan informasi pengirim dan penerima barang</p>
           </div>
 
           <form
@@ -87,16 +87,16 @@ export default function Step1Page() {
           >
             {/* Pengirim Section */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-primary-400 mb-2">
+              <div className="flex items-center gap-2 text-primary-600 dark:text-primary-400 mb-2">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
-                <h3 className="text-sm font-semibold uppercase tracking-wider">Informasi Pengirim</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider">Informasi Pengirim</h3>
               </div>
 
               <div>
-                <label htmlFor="sender_name" className="block text-sm font-medium text-dark-100 mb-2">
-                  Nama Pengirim <span className="text-red-400">*</span>
+                <label htmlFor="sender_name" className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2">
+                  Nama Pengirim <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="sender_name"
@@ -110,8 +110,8 @@ export default function Step1Page() {
               </div>
 
               <div>
-                <label htmlFor="sender_address" className="block text-sm font-medium text-dark-100 mb-2">
-                  Alamat Pengirim <span className="text-red-400">*</span>
+                <label htmlFor="sender_address" className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2">
+                  Alamat Pengirim <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   id="sender_address"
@@ -125,17 +125,17 @@ export default function Step1Page() {
             </div>
 
             {/* Penerima Section */}
-            <div className="border-t border-dark-400/30 pt-6 space-y-4">
-              <div className="flex items-center gap-2 text-accent-teal mb-2">
+            <div className="border-t border-slate-200 dark:border-dark-400/30 pt-6 space-y-4">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-accent-teal mb-2">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
-                <h3 className="text-sm font-semibold uppercase tracking-wider">Informasi Penerima</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wider">Informasi Penerima</h3>
               </div>
 
               <div>
-                <label htmlFor="receiver_name" className="block text-sm font-medium text-dark-100 mb-2">
-                  Nama Penerima <span className="text-red-400">*</span>
+                <label htmlFor="receiver_name" className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2">
+                  Nama Penerima <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="receiver_name"

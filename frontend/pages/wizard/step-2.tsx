@@ -73,13 +73,6 @@ export default function Step2Page() {
       clearTimeout(debounceTimerRef.current);
     }
 
-    if (!code.trim()) {
-      setSearchResults([]);
-      setShowDropdown(false);
-      setIsSearching(false);
-      return;
-    }
-
     setIsSearching(true);
 
     // Start new debounce timer (500ms as required)
@@ -95,7 +88,7 @@ export default function Step2Page() {
 
       try {
         const response = await api.get('/api/items', {
-          params: { code },
+          params: { code: code.trim() },
           signal: controller.signal,
         });
 
@@ -112,7 +105,7 @@ export default function Step2Page() {
           toast.error('Gagal mencari barang');
         }
       }
-    }, 500);
+    }, code.trim() ? 500 : 0); // No debounce for empty search (initial load)
   }, []);
 
   // Cleanup on unmount
@@ -211,8 +204,8 @@ export default function Step2Page() {
     return (
       <WizardLayout currentStep={2}>
         <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-dark-600 rounded w-1/3"></div>
-          <div className="h-40 bg-dark-700 rounded"></div>
+          <div className="h-8 bg-slate-200 dark:bg-dark-600 rounded w-1/3"></div>
+          <div className="h-40 bg-slate-100 dark:bg-dark-700 rounded"></div>
         </div>
       </WizardLayout>
     );
@@ -226,16 +219,16 @@ export default function Step2Page() {
 
       <WizardLayout currentStep={2}>
         {/* Add Item Card */}
-        <div className="glass-card p-6 mb-6 animate-slide-up">
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-white mb-2">Data Barang</h2>
-            <p className="text-dark-200">Cari dan tambahkan barang ke daftar pengiriman</p>
+        <div className="glass-card p-4 mb-5 animate-slide-up shadow-sm relative z-30">
+          <div className="mb-4">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Data Barang</h2>
+            <p className="text-slate-600 dark:text-dark-200 font-medium">Cari dan tambahkan barang ke daftar pengiriman</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             {/* Item Search */}
             <div className="md:col-span-5 relative" ref={dropdownRef}>
-              <label className="block text-sm font-medium text-dark-100 mb-2">
+              <label className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2 italic">
                 Kode Barang
               </label>
               <div className="relative">
@@ -243,6 +236,7 @@ export default function Step2Page() {
                   type="text"
                   value={searchCode}
                   onChange={(e) => handleSearchChange(e.target.value)}
+                  onFocus={() => searchItems(searchCode)}
                   className="input-field pr-10"
                   placeholder="Ketik kode barang (cth: BRG-001)"
                 />
@@ -258,19 +252,19 @@ export default function Step2Page() {
 
               {/* Search Dropdown */}
               {showDropdown && searchResults.length > 0 && (
-                <div className="absolute z-20 w-full mt-2 bg-dark-700 border border-dark-400/50 rounded-xl shadow-2xl overflow-hidden">
+                <div className="absolute z-50 w-full mt-2 bg-white dark:bg-dark-700 border border-slate-200 dark:border-dark-400/50 rounded-xl shadow-2xl overflow-hidden">
                   {searchResults.map((item) => (
                     <button
                       key={item.id}
                       onClick={() => handleSelectItem(item)}
-                      className="w-full px-4 py-3 text-left hover:bg-dark-600 transition-colors border-b border-dark-400/20 last:border-b-0 flex items-center justify-between"
+                      className="w-full px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-dark-600 transition-colors border-b border-slate-100 dark:border-dark-400/20 last:border-b-0 flex items-center justify-between"
                     >
                       <div>
-                        <span className="text-primary-400 font-mono text-sm">{item.code}</span>
-                        <p className="text-white text-sm">{item.name}</p>
+                        <span className="text-primary-600 dark:text-primary-400 font-mono text-sm font-bold">{item.code}</span>
+                        <p className="text-slate-900 dark:text-white text-sm font-medium">{item.name}</p>
                       </div>
                       {!isKerani && (
-                        <span className="text-accent-teal text-sm font-medium">
+                        <span className="text-emerald-600 dark:text-emerald-400 text-sm font-bold">
                           {formatCurrency(item.price)}
                         </span>
                       )}
@@ -288,21 +282,21 @@ export default function Step2Page() {
 
             {/* Selected Item Display */}
             <div className="md:col-span-3">
-              <label className="block text-sm font-medium text-dark-100 mb-2">
+              <label className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2 italic">
                 Barang Terpilih
               </label>
-              <div className="input-field bg-dark-700/50 text-sm truncate">
+              <div className="input-field bg-slate-50 dark:bg-dark-700/50 text-sm truncate font-medium">
                 {selectedItem ? (
-                  <span className="text-white">{selectedItem.name}</span>
+                  <span className="text-slate-900 dark:text-white font-bold">{selectedItem.name}</span>
                 ) : (
-                  <span className="text-dark-300">Belum dipilih</span>
+                  <span className="text-slate-400 dark:text-dark-300">Belum dipilih</span>
                 )}
               </div>
             </div>
 
             {/* Quantity */}
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-dark-100 mb-2">
+              <label className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2 italic">
                 Jumlah
               </label>
               <input
@@ -310,7 +304,7 @@ export default function Step2Page() {
                 min="1"
                 value={quantity}
                 onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
-                className="input-field text-center"
+                className="input-field text-center font-bold"
               />
             </div>
 
@@ -331,21 +325,21 @@ export default function Step2Page() {
         </div>
 
         {/* Items Table */}
-        <div className="glass-card overflow-hidden animate-slide-up" style={{ animationDelay: '0.1s' }}>
-          <div className="p-6 border-b border-dark-400/30">
+        <div className="glass-card overflow-hidden animate-slide-up shadow-sm relative z-10" style={{ animationDelay: '0.1s' }}>
+          <div className="p-4 border-b border-slate-200 dark:border-dark-400/30 bg-slate-50/50 dark:bg-dark-800/30">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                 Daftar Barang
                 {items.length > 0 && (
-                  <span className="ml-2 text-sm font-normal text-dark-200">
-                    ({items.length} item)
+                  <span className="ml-2 text-sm font-bold px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-500/20 text-primary-700 dark:text-primary-300">
+                    {items.length} Item
                   </span>
                 )}
               </h3>
               {!isKerani && items.length > 0 && (
                 <div className="text-right">
-                  <p className="text-xs text-dark-300 uppercase tracking-wider">Grand Total</p>
-                  <p className="text-xl font-bold text-accent-teal">{formatCurrency(grandTotal)}</p>
+                  <p className="text-xs text-slate-500 dark:text-dark-300 uppercase tracking-wider font-bold">Grand Total</p>
+                  <p className="text-xl font-black text-emerald-600 dark:text-emerald-400">{formatCurrency(grandTotal)}</p>
                 </div>
               )}
             </div>
@@ -353,40 +347,42 @@ export default function Step2Page() {
 
           {items.length === 0 ? (
             <div className="p-12 text-center">
-              <svg className="w-16 h-16 text-dark-400 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-              </svg>
-              <p className="text-dark-200 font-medium">Belum ada barang</p>
-              <p className="text-dark-300 text-sm mt-1">Cari dan tambahkan barang di atas</p>
+              <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-dark-600 flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-slate-400 dark:text-dark-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+              <p className="text-slate-900 dark:text-dark-200 font-bold">Belum ada barang</p>
+              <p className="text-slate-500 dark:text-dark-300 text-sm mt-1">Cari dan tambahkan barang di atas</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="bg-dark-700/50">
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase tracking-wider">No</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase tracking-wider">Kode</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-dark-200 uppercase tracking-wider">Nama Barang</th>
+                  <tr className="bg-slate-50 dark:bg-dark-700/50">
+                    <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase tracking-wider">No</th>
+                    <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase tracking-wider">Kode</th>
+                    <th className="px-6 py-3 text-left text-xs font-bold text-slate-500 dark:text-dark-200 uppercase tracking-wider">Nama Barang</th>
                     {!isKerani && (
-                      <th className="px-6 py-3 text-right text-xs font-semibold text-dark-200 uppercase tracking-wider">Harga</th>
+                      <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 dark:text-dark-200 uppercase tracking-wider">Harga</th>
                     )}
-                    <th className="px-6 py-3 text-center text-xs font-semibold text-dark-200 uppercase tracking-wider">Jumlah</th>
+                    <th className="px-6 py-3 text-center text-xs font-bold text-slate-500 dark:text-dark-200 uppercase tracking-wider">Jumlah</th>
                     {!isKerani && (
-                      <th className="px-6 py-3 text-right text-xs font-semibold text-dark-200 uppercase tracking-wider">Subtotal</th>
+                      <th className="px-6 py-3 text-right text-xs font-bold text-slate-500 dark:text-dark-200 uppercase tracking-wider">Subtotal</th>
                     )}
-                    <th className="px-6 py-3 text-center text-xs font-semibold text-dark-200 uppercase tracking-wider">Aksi</th>
+                    <th className="px-6 py-3 text-center text-xs font-bold text-slate-500 dark:text-dark-200 uppercase tracking-wider">Aksi</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-dark-400/20">
                   {items.map((item, index) => (
-                    <tr key={`${item.item_id}-${index}`} className="hover:bg-dark-700/30 transition-colors">
-                      <td className="px-6 py-4 text-sm text-dark-200">{index + 1}</td>
+                    <tr key={`${item.item_id}-${index}`} className="hover:bg-slate-50 dark:hover:bg-dark-700/30 transition-colors">
+                      <td className="px-6 py-4 text-sm text-slate-600 dark:text-dark-200">{index + 1}</td>
                       <td className="px-6 py-4">
-                        <span className="text-primary-400 font-mono text-sm">{item.code}</span>
+                        <span className="text-primary-600 dark:text-primary-400 font-mono text-sm font-bold">{item.code}</span>
                       </td>
-                      <td className="px-6 py-4 text-sm text-white">{item.name}</td>
+                      <td className="px-6 py-4 text-sm text-slate-900 dark:text-white font-bold">{item.name}</td>
                       {!isKerani && (
-                        <td className="px-6 py-4 text-sm text-right text-dark-100">{formatCurrency(item.price)}</td>
+                        <td className="px-6 py-4 text-sm text-right text-slate-700 dark:text-dark-100">{formatCurrency(item.price)}</td>
                       )}
                       <td className="px-6 py-4 text-center">
                         {editingIndex === index ? (
@@ -396,7 +392,7 @@ export default function Step2Page() {
                               min="1"
                               value={editQuantity}
                               onChange={(e) => setEditQuantity(parseInt(e.target.value) || 1)}
-                              className="w-20 px-2 py-1 bg-dark-800 border border-dark-400 rounded-lg text-white text-center text-sm"
+                              className="w-20 px-2 py-1 bg-white dark:bg-dark-800 border border-slate-300 dark:border-dark-400 rounded-lg text-slate-900 dark:text-white text-center text-sm font-bold"
                               autoFocus
                               onKeyDown={(e) => {
                                 if (e.key === 'Enter') handleUpdateQuantity(index);
@@ -405,10 +401,10 @@ export default function Step2Page() {
                             />
                             <button
                               onClick={() => handleUpdateQuantity(index)}
-                              className="p-1 text-accent-teal hover:bg-accent-teal/20 rounded"
+                              className="p-1 text-emerald-600 dark:text-accent-teal hover:bg-emerald-50 dark:hover:bg-emerald-500/20 rounded transition-colors"
                             >
-                              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                               </svg>
                             </button>
                           </div>
@@ -418,14 +414,14 @@ export default function Step2Page() {
                               setEditingIndex(index);
                               setEditQuantity(item.quantity);
                             }}
-                            className="text-white hover:text-primary-400 transition-colors font-medium"
+                            className="text-primary-600 dark:text-white hover:text-primary-700 dark:hover:text-primary-400 transition-colors font-bold"
                           >
                             {item.quantity}
                           </button>
                         )}
                       </td>
                       {!isKerani && (
-                        <td className="px-6 py-4 text-sm text-right font-medium text-accent-teal">
+                        <td className="px-6 py-4 text-sm text-right font-black text-emerald-600 dark:text-emerald-400">
                           {formatCurrency(item.subtotal)}
                         </td>
                       )}

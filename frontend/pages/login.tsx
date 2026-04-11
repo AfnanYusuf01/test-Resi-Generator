@@ -55,7 +55,7 @@ export default function LoginPage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-dark-900">
         <div className="animate-pulse">
           <div className="w-12 h-12 rounded-full bg-primary-500/30 mx-auto"></div>
         </div>
@@ -72,7 +72,7 @@ export default function LoginPage() {
 
       <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
         {/* Background Effects */}
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden no-print">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-primary-700/10 rounded-full blur-3xl"></div>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-600/5 rounded-full blur-3xl"></div>
@@ -80,23 +80,23 @@ export default function LoginPage() {
 
         <div className="w-full max-w-md relative z-10">
           {/* Logo */}
-          <div className="text-center mb-8 animate-fade-in">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center mx-auto mb-4 shadow-glow">
+          <div className="text-center mb-8 animate-fade-in no-print">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center mx-auto mb-4 shadow-lg dark:shadow-glow">
               <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             </div>
-            <h1 className="text-3xl font-bold text-white mb-2">Invoice Generator</h1>
-            <p className="text-dark-200">Fleet & Logistics Management</p>
+            <h1 className="text-3xl font-black text-slate-900 dark:text-white mb-2">Invoice Generator</h1>
+            <p className="text-slate-600 dark:text-dark-200 font-medium">Fleet & Logistics Management</p>
           </div>
 
           {/* Login Form */}
-          <div className="glass-card p-8 animate-slide-up">
-            <h2 className="text-xl font-semibold text-white mb-6">Masuk ke Akun Anda</h2>
+          <div className="glass-card p-8 animate-slide-up shadow-sm">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 italic">Masuk ke Akun Anda</h2>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="username" className="block text-sm font-medium text-dark-100 mb-2">
+                <label htmlFor="username" className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2 italic">
                   Username
                 </label>
                 <input
@@ -112,7 +112,7 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-dark-100 mb-2">
+                <label htmlFor="password" className="block text-sm font-bold text-slate-700 dark:text-dark-100 mb-2 italic">
                   Password
                 </label>
                 <input
@@ -151,16 +151,16 @@ export default function LoginPage() {
             </form>
 
             {/* Demo Credentials */}
-            <div className="mt-6 p-4 rounded-xl bg-dark-800/50 border border-dark-400/30">
-              <p className="text-xs font-medium text-dark-200 mb-3 uppercase tracking-wider">Demo Credentials</p>
+            <div className="mt-6 p-4 rounded-xl bg-slate-100 dark:bg-dark-800/50 border border-slate-200 dark:border-dark-400/30">
+              <p className="text-[10px] font-bold text-slate-500 dark:text-dark-300 mb-3 uppercase tracking-widest">Demo Credentials</p>
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-dark-100">Admin</span>
-                  <code className="text-primary-400 bg-dark-700 px-2 py-0.5 rounded text-xs">admin / admin123</code>
+                  <span className="text-slate-600 dark:text-dark-100 font-medium">Admin</span>
+                  <code className="text-primary-600 dark:text-primary-400 bg-slate-200 dark:bg-dark-700 px-2 py-0.5 rounded text-xs font-bold font-mono">admin / admin123</code>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-dark-100">Kerani</span>
-                  <code className="text-accent-teal bg-dark-700 px-2 py-0.5 rounded text-xs">kerani / kerani123</code>
+                  <span className="text-slate-600 dark:text-dark-100 font-medium">Kerani</span>
+                  <code className="text-emerald-600 dark:text-emerald-400 bg-slate-200 dark:bg-dark-700 px-2 py-0.5 rounded text-xs font-bold font-mono">kerani / kerani123</code>
                 </div>
               </div>
             </div>
